@@ -35,9 +35,18 @@ ES MODULES
 HOW TO START A NEW app.js
 
     import express from 'express';
+
     const app = express();
-    
-    app.listen(8080);
+
+    const PORT = process.env.PORT || 8080;
+
+    app.listen(PORT, () => {
+        if (error) {
+            console.log(error);
+            return;
+        }
+        console.log("Server is running on port", PORT);
+    });
 
 ____________________________
 
@@ -97,3 +106,19 @@ sletter indhold i app.svelte
 
 
 
+---------------------
+
+ROUTER
+
+    import { Router } from 'express';
+
+    const router = Router();
+
+    export default router;
+
+-------------
+KOMMANDOER TIL START
+
+    npm init
+    
+    npm i express

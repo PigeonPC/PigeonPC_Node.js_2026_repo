@@ -1,17 +1,24 @@
 <script>
     import { onMount } from "svelte";
 
+    import { fetchGet } from "../../util/fetch.js";
+
     let cities = $state([]);
 
-    onMount(async () => {
-        const response = await fetch("http://localhost:8080/api/cities");
-        const result = await response.json();
-        cities = result.data;
-    });
+    console.log(import.meta.env.VITE_BASE_URL);
 
+    onMount(async () => {
+        /* const result = await fetchGet("/api/cities")
+        cities = result.data; */
+
+        // ONE-LINER af det ovenover
+        cities = (await fetchGet("/api/cities")).data
+    });
 </script>
 
+
 <h1>Cities</h1>
+
 
 {#each cities as city}
     <h4>{city}</h4>
